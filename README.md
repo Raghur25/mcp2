@@ -19,11 +19,13 @@ connects an LLM to it via the OpenAI Responses API.
    ```powershell
    uv sync
    ```
-3. Copy `.env.example` to `.env` and fill in your real values:
+3. Copy `.env.example` to `.env` and fill in your real values. Any OpenAI-compatible
+   endpoint works here — OpenAI itself, or a self-hosted model via Ollama, vLLM,
+   LM Studio, etc.:
    ```
    OPENAI_BASE_URL=<your OpenAI-compatible endpoint>
    OPENAI_API_KEY=<your API key>
-   QWEN_MODEL=<model id your endpoint expects>
+   OPENAI_MODEL=<model id your endpoint expects>
    ```
 
 ## Running

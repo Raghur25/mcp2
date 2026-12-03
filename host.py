@@ -1,6 +1,8 @@
 import asyncio
+import io
 import json
 import os
+import sys
 from typing import cast
 
 from dotenv import load_dotenv
@@ -11,11 +13,12 @@ from openai import OpenAI
 from openai.types.responses import FunctionToolParam, ResponseFunctionToolCall
 from openai.types.responses.response_input_param import ResponseInputParam
 
+cast(io.TextIOWrapper, sys.stdout).reconfigure(encoding="utf-8")
 load_dotenv()
 
 BASE_URL = os.environ["OPENAI_BASE_URL"]
 API_KEY = os.environ["OPENAI_API_KEY"]
-MODEL = os.environ["QWEN_MODEL"]
+MODEL = os.environ["OPENAI_MODEL"]
 BASE_CURRENCY = "USD"
 
 server_params = StdioServerParameters(command="python", args=["server.py"])
